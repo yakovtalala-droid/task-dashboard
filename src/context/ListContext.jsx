@@ -1,5 +1,6 @@
-import React, { createContext, useState, useContext } from 'react';
+import React, { createContext, useContext } from 'react';
 import { DataHydrationService } from '../common/utils/DataHydrationService';
+import { usePersistentState } from '../common/hooks/usePersistentState';
 
 // Create the list context
 const ListContext = createContext();
@@ -9,12 +10,12 @@ export const useListContext = () => useContext(ListContext);
 
 // List provider component
 export const ListProvider = ({ children }) => {
-  const [taskLists, setTaskLists] = useState(() => {
-    // Initialize with hydrated data if should hydrate
+  // Lists are saved to localStorage; on first visit, start from hydrated data if enabled
+  const [taskLists, setTaskLists] = usePersistentState('lists', () => {
     return DataHydrationService.shouldHydrate() 
       ? DataHydrationService.getInitialTaskLists() 
       : [{ id: 'default', title: 'All Tasks', filters: [] }];
-  });
+  }, (stored) => Array.isArray(stored) && stored.length > 0);
 
   const addTaskList = () => {
     const newList = {
