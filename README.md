@@ -10,6 +10,7 @@ A task management application that allows users to create, organize, and filter 
 - **Task Tags**: Organize tasks with customizable tags
 - **Task Lists**: Create multiple lists with custom filters
 - **List Filters**: Filter tasks by tags or completion status
+- **Saved Data**: Tasks, tags and lists are saved in the browser (localStorage) and restored after a reload
 - **Animations**: Smooth transitions and animations using Framer Motion
 - **Responsive Design**: Works on desktop and mobile devices
 
@@ -65,6 +66,7 @@ The application supports pre-populating the app with sample data through an opti
 
 - Sample data is defined in `src/data/initialData.json`
 - Hydration can be enabled/disabled using the `VITE_ENABLE_DATA_HYDRATION` environment variable
+- Hydration only seeds a first visit: once data is saved in the browser, the saved data is loaded instead. Clear the `task-dashboard:*` keys in localStorage to start over
 - Use the convenience scripts for development with hydration:
   - `npm run start:hydrated` - Development with sample data
   - `npm run build:hydrated` - Production build with sample data

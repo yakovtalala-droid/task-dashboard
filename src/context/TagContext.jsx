@@ -1,6 +1,7 @@
-import React, { createContext, useState, useContext, useEffect } from 'react';
+import React, { createContext, useContext, useEffect } from 'react';
 import { useTaskContext } from './TaskContext';
 import { DataHydrationService } from '../common/utils/DataHydrationService';
+import { usePersistentState } from '../common/hooks/usePersistentState';
 
 // Create the tag context
 const TagContext = createContext();
@@ -10,12 +11,12 @@ export const useTagContext = () => useContext(TagContext);
 
 // Tag provider component
 export const TagProvider = ({ children }) => {
-  const [tags, setTags] = useState(() => {
-    // Initialize with hydrated data if should hydrate
+  // Tags are saved to localStorage; on first visit, start from hydrated data if enabled
+  const [tags, setTags] = usePersistentState('tags', () => {
     return DataHydrationService.shouldHydrate() 
       ? DataHydrationService.getInitialTags() 
       : [];
-  });
+  }, Array.isArray);
   const { tasks } = useTaskContext();
 
   // Extract and collect all unique tags from tasks when tasks change

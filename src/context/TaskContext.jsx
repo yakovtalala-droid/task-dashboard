@@ -1,5 +1,6 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import { DataHydrationService } from '../common/utils/DataHydrationService';
+import { usePersistentState } from '../common/hooks/usePersistentState';
 
 // Create the task context
 const TaskContext = createContext();
@@ -9,12 +10,12 @@ export const useTaskContext = () => useContext(TaskContext);
 
 // Task provider component
 export const TaskProvider = ({ children }) => {
-  const [tasks, setTasks] = useState(() => {
-    // Initialize with hydrated data if should hydrate
+  // Tasks are saved to localStorage; on first visit, start from hydrated data if enabled
+  const [tasks, setTasks] = usePersistentState('tasks', () => {
     return DataHydrationService.shouldHydrate() 
       ? DataHydrationService.getInitialTasks() 
       : [];
-  });
+  }, Array.isArray);
   const [stats, setStats] = useState({ total: 0, completed: 0, remaining: 0 });
 
   useEffect(() => {
@@ -28,7 +29,8 @@ export const TaskProvider = ({ children }) => {
   }, [tasks]);
 
   const addTask = (task) => {
-    const id = Math.floor(Math.random() * 10000) + 1;
+    // Pick an id that isn't already used (tasks now survive reloads, so collisions matter)
+    const id = tasks.reduce((max, t) => (typeof t.id === 'number' && t.id > max ? t.id : max), 0) + 1;
     const newTask = { id, ...task };
     setTasks([...tasks, newTask]);
     return newTask;
