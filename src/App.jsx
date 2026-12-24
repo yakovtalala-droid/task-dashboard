@@ -8,6 +8,7 @@ import { ListProvider } from './context/ListContext';
 
 import GlobalTaskForm from './features/tasks/components/GlobalTaskForm';
 import TaskBoard from './features/lists/components/TaskBoard';
+import SyncStatus from './features/sync/components/SyncStatus';
 
 function App() {
   const [showInput, setShowInput] = useState(false);
@@ -27,7 +28,7 @@ function App() {
               >
                 <div className="flex justify-between items-center mb-6">
                   <h1 className="text-3xl font-bold text-neutral-800 tracking-tight">Task Dashboard</h1>
-                  {/* Stats will be displayed from TaskContext */}
+                  <SyncStatus />
                 </div>
                 
                 <AnimatePresence>

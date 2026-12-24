@@ -103,3 +103,14 @@ The application features several key components:
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Priority sync status (optional)
+
+The header shows whether the `priority-sync` service is connected, when it last synced, and how many records it holds.
+Set the service address to turn it on (nothing is shown when it is not set):
+
+```bash
+VITE_SYNC_URL=http://localhost:3100 npm start
+```
+
+The service lives in `yakovtalala-droid/new-session` (`priority-sync/`) and exposes `/health` and `/data`.
